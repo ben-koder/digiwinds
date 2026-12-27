@@ -1,0 +1,314 @@
+/* ---- placing ---- */
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--gap);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.8rem;
+
+  /* Fields with their names above stand on one line with buttons. */
+  &.fields {
+    align-items: end;
+    gap: 0.8rem 1rem;
+  }
+}
+
+.push {
+  margin-inline-start: auto;
+}
+
+.grow {
+  flex: 1 1 14rem;
+
+  & select,
+  & input {
+    width: 100%;
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+/* ---- surfaces ---- */
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+}
+
+/* Nothing there yet, and what to do about it. */
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.8rem;
+  max-width: 34rem;
+  padding-block: 1rem;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-small);
+  background: var(--accent-wash);
+  font-size: 0.875rem;
+
+  &.bad {
+    background: var(--alert-wash);
+    color: var(--alert);
+  }
+}
+
+/* ---- words ---- */
+
+.hint {
+  color: var(--quiet);
+  font-size: var(--small);
+  max-width: 70ch;
+}
+
+.error {
+  color: var(--alert);
+  font-size: var(--small);
+}
+
+.number,
+output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- controls ---- */
+
+.primary {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+}
+
+.plain {
+  background: none;
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background: var(--raised);
+  }
+}
+
+.icon {
+  min-width: var(--control);
+  padding: 0.3rem;
+}
+
+.danger {
+  color: var(--alert);
+}
+
+/* A value with its name above. */
+.field {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  font-size: var(--small);
+  color: var(--quiet);
+
+  & > select,
+  & > input,
+  & > .segments {
+    color: var(--ink);
+  }
+}
+
+/* A switch with its name beside. */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--control);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+/* One of a few: buttons that belong together. */
+.segments {
+  display: inline-flex;
+  padding: 0.15rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+
+  & > button {
+    min-height: calc(var(--control) - 0.4rem);
+    padding-inline: 0.7rem;
+    background: none;
+    border-color: transparent;
+    font-size: var(--small);
+    white-space: nowrap;
+
+    &[aria-pressed='true'] {
+      background: var(--accent-fill);
+    }
+  }
+}
+
+.chip {
+  min-height: 1.9rem;
+  padding: 0.15rem 0.65rem;
+  font-size: var(--small);
+
+  &:not([aria-pressed='true']) {
+    background: none;
+  }
+
+  @media (pointer: coarse) {
+    min-height: 2.4rem;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 1.4rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  & a {
+    flex: none;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    color: var(--quiet);
+    font-size: 0.9375rem;
+    font-weight: 540;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &[aria-current] {
+      color: var(--ink);
+      border-color: var(--accent-fill);
+    }
+  }
+}
+
+/* The key on the computer's keyboard that does the same. */
+.keycap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0.3rem;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 0.25rem;
+  font-size: var(--tiny);
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  color: var(--quiet);
+  font-size: var(--tiny);
+  white-space: nowrap;
+}
+
+/* ---- lists and tables ---- */
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  & > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.8rem;
+    padding-block: 0.6rem;
+    border-top: 1px solid var(--line);
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+}
+
+table {
+  border-collapse: collapse;
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
+
+  &.wide {
+    width: 100%;
+  }
+
+  & caption {
+    padding-bottom: 0.4rem;
+    text-align: start;
+    color: var(--quiet);
+  }
+
+  & th,
+  & td {
+    padding: 0.35rem 1rem 0.35rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: start;
+    font-weight: normal;
+  }
+
+  & thead th {
+    color: var(--quiet);
+    vertical-align: bottom;
+  }
+
+  & .number {
+    text-align: end;
+  }
+}

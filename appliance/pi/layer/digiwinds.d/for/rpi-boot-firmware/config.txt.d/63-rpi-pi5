@@ -1,0 +1,5 @@
+
+# No messages on the serial port: each line there costs time.
+[pi5]
+BOOT_UART=0
+uart_2ndstage=0

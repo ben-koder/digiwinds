@@ -1,0 +1,15 @@
+# Cross-compilation settings (see packaging/README.md).
+
+[target.aarch64-unknown-linux-gnu]
+linker = "aarch64-linux-gnu-gcc"
+
+# MinGW cross build from Linux (scripts/build-release.sh windows).
+# The exe contains the C++ of the ASIO SDK: link libstdc++ and libgcc statically so it needs no MinGW
+# runtime DLLs next to it (/opt/mingw-static is made by packaging/Containerfile).
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"
+rustflags = ["-L", "native=/opt/mingw-static", "-C", "link-arg=-static-libgcc"]
+
+# Native MSVC build: link the C runtime statically so the exe needs no Visual C++ redistributable.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

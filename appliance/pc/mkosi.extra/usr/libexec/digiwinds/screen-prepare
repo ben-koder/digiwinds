@@ -1,0 +1,32 @@
+#!/bin/sh
+# Whether there is a screen for the web app and it is wanted; if so, how large to draw, and there.
+. /run/digiwinds/settings
+[ "${SCREEN:-web}" = web ] || exit 1
+for try in 1 2 3 4 5 6 7 8 9 10; do
+    for found in /sys/class/drm/card*-*; do
+        [ "$(cat "$found/status" 2>/dev/null)" = connected ] && [ -s "$found/modes" ] && screen=$found && break 2
+    done
+    sleep 1
+done
+[ -n "${screen:-}" ] || { echo "no screen"; exit 1; }
+
+larger() { [ "$1" -gt "$2" ] && echo "$1" || echo "$2"; }
+zoom=${ZOOM:-auto}
+if [ "$zoom" = auto ]; then
+    # Bytes 21 and 22 of what a screen says about itself: its width and height in centimetres.
+    size=$(od -An -tu1 -j21 -N2 "$screen/edid" 2>/dev/null)
+    mode=$(head -n 1 "$screen/modes")
+    cm=$(larger ${size:-0 0})
+    dots=$(larger "${mode%x*}" "$(expr "${mode#*x}" : '\([0-9]*\)')")
+    zoom=1
+    # 55 dots per centimetre is how phones count; in steps of a quarter, from 1 to 3.
+    [ "$cm" -gt 0 ] && quarters=$((dots * 4 / (cm * 55))) &&
+        zoom=$(awk -v q="$quarters" 'BEGIN { q = q < 4 ? 4 : q > 12 ? 12 : q; print q / 4 }')
+    echo "$screen: $mode, $cm cm, drawn $zoom times as large"
+fi
+# The name of the output, such as eDP-1, and the zoom.
+name=${screen##*/card}
+echo "${name#*-} $zoom" >/run/digiwinds/screen
+chmod 644 /run/digiwinds/screen
+chvt 3
+exit 0

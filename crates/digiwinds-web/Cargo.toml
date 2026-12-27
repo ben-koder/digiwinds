@@ -1,0 +1,21 @@
+[package]
+name = "digiwinds-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "DigiWinds inside a web page: the session, synth and console as a WebAssembly module"
+rust-version = "1.88"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+digiwinds-app.workspace = true
+digiwinds-console.workspace = true
+digiwinds-core.workspace = true
+ratatui = { version = "0.30", default-features = false, features = ["std"] }
+serde_json = "1"
+
+[lints]
+workspace = true

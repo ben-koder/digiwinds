@@ -1,0 +1,18 @@
+# The box's own network. It gives out addresses but no way to the internet, so that phones keep their
+# mobile connection for that.
+[Match]
+Type=wlan
+
+[Network]
+Address=10.77.0.1/24
+DHCPServer=yes
+MulticastDNS=yes
+LinkLocalAddressing=no
+ConfigureWithoutCarrier=no
+
+[DHCPServer]
+PoolOffset=20
+PoolSize=100
+EmitDNS=no
+EmitRouter=no
+EmitNTP=no

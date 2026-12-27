@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>DigiWinds</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e3ab4f' d='M4 16C12 16 16 7 28 6v20C16 25 12 16 4 16z'/%3E%3C/svg%3E"
+    />
+    <meta name="description" content="Wind instruments that answer to your breath, in the browser or from dw-sound." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Before anything is drawn, so that the page does not flash in the other colours.
+      document.documentElement.dataset.look = localStorage.getItem('look') ?? 'dark';
+    </script>
+  </head>
+  <body>
+    <dw-root></dw-root>
+  </body>
+</html>

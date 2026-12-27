@@ -1,0 +1,36 @@
+[Unit]
+Description=The web app on the screen of the box
+After=digiwinds.service systemd-logind.service systemd-user-sessions.service
+Wants=systemd-logind.service
+Conflicts=getty@tty3.service
+StartLimitIntervalSec=60
+StartLimitBurst=4
+
+[Service]
+User=digiscreen
+PAMName=digiwinds-screen
+ExecCondition=+/usr/libexec/digiwinds/screen-prepare
+ExecStart=/usr/libexec/digiwinds/screen
+# Back to the text screen if it ends.
+ExecStopPost=+-/usr/bin/chvt 1
+Restart=on-failure
+RestartSec=2
+RuntimeDirectory=digiscreen
+Environment=HOME=/run/digiscreen
+
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+TTYPath=/dev/tty3
+TTYReset=yes
+TTYVHangup=yes
+UtmpIdentifier=tty3
+UtmpMode=user
+
+# Sound goes first, whatever is drawn.
+Nice=5
+CPUWeight=20
+OOMScoreAdjust=500
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Draws the codes to scan on the second screen, and again when the letters there change size: the
+# font is set at some moment while the box starts, and garbles what was drawn before.
+draw() {
+    printf '\033[H\033[2J\033[?25l'
+    /usr/bin/dw-sound --card /run/digiwinds/settings 2>/dev/null || echo "This box has no network of its own: digiwinds.txt has no WIFI_PASSWORD."
+}
+# A moment later, when the font is there as a whole.
+trap 'sleep 0.5; draw' WINCH
+draw
+while :; do
+    sleep 86400 &
+    wait $!
+done

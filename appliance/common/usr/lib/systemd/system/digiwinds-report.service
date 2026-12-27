@@ -1,0 +1,13 @@
+[Unit]
+Description=Notes in the log what the box found
+After=digiwinds.service bluetooth.service digiwinds-network.service
+
+[Service]
+Type=oneshot
+# Not while it starts to play, and when what was plugged in has been found.
+ExecStartPre=/bin/sleep 20
+ExecStart=/usr/libexec/digiwinds/report
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+[package]
+name = "digiwinds-console"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Keyboard console for DigiWinds: command state machine and ratatui view, transport-free"
+# ratatui 0.30
+rust-version = "1.88"
+
+[dependencies]
+digiwinds-app.workspace = true
+digiwinds-core.workspace = true
+# No terminal backend here: hosts bring their own (crossterm natively; an ANSI stream for a browser).
+ratatui = { version = "0.30", default-features = false, features = ["std"] }
+serde_json = "1"
+
+[lints]
+workspace = true

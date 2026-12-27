@@ -1,0 +1,13 @@
+#!/bin/sh
+# Prints the settings of the box: the built-in ones, then those of digiwinds.txt in the boot
+# partition. Only lines of the known form come through, so the result is safe for a shell to read.
+for file in /usr/share/digiwinds/settings /etc/digiwinds/settings \
+    /boot/firmware/digiwinds.txt /bootfs/digiwinds.txt /efi/digiwinds.txt /boot/digiwinds.txt; do
+    [ -r "$file" ] || continue
+    # Windows editors end lines with a carriage return. Quotes and what a shell acts on are left out.
+    tr -d '\r' <"$file" | sed -n "s/^[[:space:]]*\([A-Z_]\{1,\}\)=\(.*\)\$/\1=\2/p" |
+        while IFS= read -r line; do
+            value=$(printf %s "${line#*=}" | tr -d "\"'\`\\\\")
+            printf "%s='%s'\n" "${line%%=*}" "$value"
+        done
+done

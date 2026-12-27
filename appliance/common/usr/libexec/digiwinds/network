@@ -1,0 +1,48 @@
+#!/bin/sh
+# The box's own wireless network. Its address and those of its guests are systemd-networkd's part.
+. /run/digiwinds/settings
+if [ "${#WIFI_PASSWORD}" -lt 8 ] || [ -z "$WIFI_COUNTRY" ]; then
+    echo "no network: WIFI_PASSWORD (8 characters or more) and WIFI_COUNTRY are not set"
+    exit 0
+fi
+device=
+for try in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+    for found in /sys/class/net/*/phy80211; do
+        [ -e "$found" ] && device=$(basename "$(dirname "$found")") && break 2
+    done
+    sleep 1
+done
+[ -n "$device" ] || { echo "no wireless device"; exit 0; }
+rfkill unblock wlan 2>/dev/null
+
+configuration() {
+    cat <<END
+interface=$device
+driver=nl80211
+ssid=$WIFI_NAME
+utf8_ssid=1
+country_code=$WIFI_COUNTRY
+ieee80211d=1
+wpa=2
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+wpa_passphrase=$WIFI_PASSWORD
+wmm_enabled=1
+ieee80211n=1
+END
+    # 36 needs no wait for radar. Where a country or device does not allow it, there is the other band.
+    case $1 in
+        5) printf 'hw_mode=a\nchannel=36\nieee80211ac=1\n' ;;
+        *) printf 'hw_mode=g\nchannel=6\n' ;;
+    esac
+}
+
+umask 077
+[ "$WIFI_BAND" = 5 ] && bands="5 2.4" || bands="2.4"
+for band in $bands; do
+    echo "network $WIFI_NAME on $band GHz, $device"
+    configuration "$band" >/run/digiwinds/hostapd.conf
+    # It ends at once if the band cannot be used.
+    hostapd /run/digiwinds/hostapd.conf && exit 0
+done
+exit 1

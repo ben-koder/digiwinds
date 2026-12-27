@@ -1,0 +1,11 @@
+/*
+ * The look of the whole app lives in this folder of four files; components only place things.
+ *
+ *   tokens      colours, sizes and type, for dark and light
+ *   base        plain elements: text, buttons, fields, sliders
+ *   components  the building blocks by class: panel, row, field, chip, tabs, table, …
+ */
+@layer tokens, base, components;
+@import './styles/tokens.css' layer(tokens);
+@import './styles/base.css' layer(base);
+@import './styles/components.css' layer(components);

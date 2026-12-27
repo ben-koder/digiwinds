@@ -1,0 +1,10 @@
+#!/bin/sh
+# Starts dw-sound with the settings of the box. A buffer named there goes before the one chosen while
+# playing, which is kept otherwise.
+. /run/digiwinds/settings
+case "${BUFFER:-auto}" in
+    auto) set -- ;;
+    *) set -- --buffer "$BUFFER" ;;
+esac
+# Open to the programs of the box itself: the web app on its own screen.
+exec /usr/bin/dw-sound --appliance --host ALSA --port 80 --lan --trust 10.77.0.0/24 --open-control "$@"

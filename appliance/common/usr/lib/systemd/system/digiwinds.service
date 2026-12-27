@@ -1,0 +1,43 @@
+[Unit]
+Description=DigiWinds
+# As early as it can play. Bluetooth, the network and devices plugged in later are taken when they come.
+Wants=digiwinds-prepare.service
+After=digiwinds-prepare.service
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+# Never gives up.
+StartLimitIntervalSec=0
+
+[Service]
+User=digiwinds
+Group=digiwinds
+SupplementaryGroups=audio input bluetooth tty
+ExecStart=/usr/libexec/digiwinds/play
+Restart=always
+RestartSec=1
+
+# On the first screen, if there is one.
+StandardInput=tty
+StandardOutput=tty
+StandardError=journal
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+UtmpIdentifier=tty1
+
+LimitRTPRIO=95
+LimitMEMLOCK=infinity
+Nice=-11
+OOMScoreAdjust=-900
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+StateDirectory=digiwinds
+Environment=HOME=/var/lib/digiwinds XDG_CONFIG_HOME=/var/lib/digiwinds/config XDG_DATA_HOME=/var/lib/digiwinds/data
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

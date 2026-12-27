@@ -1,0 +1,15 @@
+[Unit]
+Description=Lets a Bluetooth controller pair without questions
+After=bluetooth.service
+PartOf=bluetooth.service
+ConditionPathIsDirectory=/sys/class/bluetooth
+
+[Service]
+# dw-sound only connects to controllers it takes for MIDI devices; it never makes the box visible.
+ExecStart=/bin/sh -c '{ echo default-agent; exec sleep infinity; } | exec bluetoothctl --agent=NoInputNoOutput'
+Restart=always
+RestartSec=5
+StandardOutput=null
+
+[Install]
+WantedBy=bluetooth.service

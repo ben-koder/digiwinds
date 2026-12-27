@@ -1,0 +1,4 @@
+
+# Nothing is waited for or looked for that the box does not have.
+boot_delay=0
+disable_splash=1

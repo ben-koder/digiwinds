@@ -1,0 +1,20 @@
+#!/bin/sh
+# Before the sound starts: the settings where the other parts find them, and a machine that
+# answers at once. Nothing here may keep the box from playing, so every step may fail.
+mkdir -p /run/digiwinds
+/usr/libexec/digiwinds/settings >/run/digiwinds/settings
+# The password in it is for whoever may read the box's screen, not for every program.
+chgrp digiwinds /run/digiwinds/settings && chmod 640 /run/digiwinds/settings
+
+# A processor that changes its speed between two buffers is late for some.
+for policy in /sys/devices/system/cpu/cpufreq/policy*; do
+    echo performance >"$policy/scaling_governor"
+    [ -w "$policy/energy_performance_preference" ] && echo performance >"$policy/energy_performance_preference"
+done 2>/dev/null
+
+# On a real-time kernel interrupts are threads at priority 50, below our audio (70). What brings the USB
+# device its data has to go before that.
+for pid in $(ps -eo pid=,comm= | sed -n 's/^ *\([0-9]*\) irq\/.*xhci.*/\1/p'); do
+    chrt -f -p 80 "$pid"
+done 2>/dev/null
+exit 0

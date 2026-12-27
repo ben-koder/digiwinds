@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DigiWinds Sound
+Comment=Low-latency wind instrument sound server
+Exec=dw-sound
+Icon=dw-sound
+Categories=AudioVideo;Audio;Midi;
+Terminal=true

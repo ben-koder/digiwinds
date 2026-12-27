@@ -1,0 +1,21 @@
+[package]
+name = "digiwinds-lab"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Offline DigiWinds jobs with machine-readable output: sound documents, takes, renders, comparisons"
+rust-version.workspace = true
+
+[[bin]]
+name = "dw-lab"
+path = "src/main.rs"
+
+[dependencies]
+digiwinds-app.workspace = true
+digiwinds-core.workspace = true
+serde_json = "1"
+sha2 = "0.10"
+
+[lints]
+workspace = true

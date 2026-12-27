@@ -1,0 +1,60 @@
+# Build environment for the release packages (Linux x86_64 / aarch64 AppImage, Windows zip).
+# Debian 12 keeps the glibc requirement of the binaries at 2.36 (Raspberry Pi OS Bookworm, Ubuntu 24.04, Fedora 38+).
+FROM docker.io/library/debian:bookworm
+
+ARG RUST_VERSION=stable
+ARG APPIMAGETOOL_VERSION=1.9.1
+ARG APPIMAGE_RUNTIME_VERSION=20251108
+ARG NODE_VERSION=22.23.4
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN dpkg --add-architecture arm64 \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends \
+      build-essential pkg-config ca-certificates curl file zip squashfs-tools desktop-file-utils \
+      gcc-aarch64-linux-gnu libc6-dev-arm64-cross \
+      gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 clang libclang-dev unzip xz-utils \
+      libasound2-dev libasound2-dev:arm64 \
+      libpipewire-0.3-dev libpipewire-0.3-dev:arm64 \
+ && rm -rf /var/lib/apt/lists/*
+
+ENV RUSTUP_HOME=/usr/local/rustup \
+    CARGO_HOME=/usr/local/cargo \
+    PATH=/usr/local/cargo/bin:$PATH
+RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain "$RUST_VERSION" \
+      -t aarch64-unknown-linux-gnu -t x86_64-pc-windows-gnu -t wasm32-unknown-unknown \
+ && chmod -R a+rX /usr/local/rustup /usr/local/cargo
+
+# Node builds the web app that dw-sound serves (Debian's own is too old for Angular).
+RUN cd /tmp \
+ && curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \
+ && curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" \
+ && grep " node-v${NODE_VERSION}-linux-x64.tar.xz\$" SHASUMS256.txt | sha256sum -c - \
+ && tar -xJf "node-v${NODE_VERSION}-linux-x64.tar.xz" -C /usr/local --strip-components=1 \
+ && rm "node-v${NODE_VERSION}-linux-x64.tar.xz" SHASUMS256.txt
+
+# appimagetool is itself an AppImage; extract it because containers have no FUSE.
+RUN curl -fsSL -o /tmp/appimagetool "https://github.com/AppImage/appimagetool/releases/download/${APPIMAGETOOL_VERSION}/appimagetool-x86_64.AppImage" \
+ && chmod +x /tmp/appimagetool \
+ && cd /opt && /tmp/appimagetool --appimage-extract >/dev/null \
+ && mv /opt/squashfs-root /opt/appimagetool \
+ && ln -s /opt/appimagetool/AppRun /usr/local/bin/appimagetool \
+ && rm /tmp/appimagetool
+# The AppImage runtimes (one per target architecture) are embedded into the produced files.
+RUN mkdir -p /opt/appimage-runtime \
+ && for arch in x86_64 aarch64; do \
+      curl -fsSL -o /opt/appimage-runtime/runtime-$arch "https://github.com/AppImage/type2-runtime/releases/download/${APPIMAGE_RUNTIME_VERSION}/runtime-$arch"; \
+    done
+
+# Windows/ASIO: a directory holding only the static libstdc++ (the DLL import library would win otherwise),
+# put first on the linker's search path by .cargo/config.toml, so dw-sound.exe needs no MinGW runtime DLLs.
+RUN mkdir -p /opt/mingw-static \
+ && ln -s "$(x86_64-w64-mingw32-g++ -print-file-name=libstdc++.a)" /opt/mingw-static/libstdc++.a
+
+# Cross-compiling ALSA (alsa-sys, found through pkg-config).
+ENV PKG_CONFIG_ALLOW_CROSS=1 \
+    PKG_CONFIG_PATH_aarch64_unknown_linux_gnu=/usr/lib/aarch64-linux-gnu/pkgconfig \
+    PKG_CONFIG_SYSROOT_DIR_aarch64_unknown_linux_gnu=/ \
+    CC_aarch64_unknown_linux_gnu=aarch64-linux-gnu-gcc
+
+WORKDIR /work

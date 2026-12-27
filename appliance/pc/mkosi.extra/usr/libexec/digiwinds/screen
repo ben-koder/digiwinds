@@ -1,0 +1,17 @@
+#!/bin/bash
+# The web app of dw-sound, alone on the screen. Ctrl+Alt+F1 shows the text screen, Ctrl+Alt+F3 this one.
+if [ "${1:-}" != inside ]; then
+    until (exec 3<>/dev/tcp/127.0.0.1/80) 2>/dev/null; do sleep 0.2; done
+    export XDG_SESSION_TYPE=wayland WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER_ALLOW_SOFTWARE=1
+    exec cage -ds -- "$0" inside
+fi
+# The whole screen is drawn larger, not the page alone, so that touch and menus fit too.
+read -r output zoom </run/digiwinds/screen
+wlr-randr --output "$output" --scale "$zoom" || echo "the web app is shown at its normal size"
+exec chromium-browser --kiosk --ozone-platform=wayland \
+    --user-data-dir=/run/digiscreen/browser --password-store=basic \
+    --no-first-run --no-default-browser-check --noerrdialogs --disable-session-crashed-bubble \
+    --disable-features=Translate,MediaRouter,OptimizationHints,HardwareMediaKeyHandling \
+    --disable-background-networking --disable-component-update --disable-sync --disable-extensions \
+    --disable-domain-reliability --overscroll-history-navigation=0 \
+    http://127.0.0.1/

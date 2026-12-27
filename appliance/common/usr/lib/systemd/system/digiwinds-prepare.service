@@ -1,0 +1,14 @@
+[Unit]
+Description=Settings and speed of the DigiWinds box
+DefaultDependencies=no
+After=local-fs.target systemd-sysusers.service
+WantsMountsFor=/efi /bootfs
+Before=digiwinds.service digiwinds-network.service systemd-networkd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/digiwinds/prepare
+
+[Install]
+WantedBy=sysinit.target

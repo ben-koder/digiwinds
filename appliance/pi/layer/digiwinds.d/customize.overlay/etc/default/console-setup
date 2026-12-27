@@ -1,0 +1,7 @@
+# Large enough for a small screen.
+ACTIVE_CONSOLES="/dev/tty[1-6]"
+CHARMAP="UTF-8"
+# The only kind with the half blocks that codes are drawn with.
+CODESET="FullCyrSlav"
+FONTFACE="Terminus"
+FONTSIZE="16x32"

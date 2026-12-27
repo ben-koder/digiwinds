@@ -1,0 +1,54 @@
+# METABEGIN
+# X-Env-Layer-Name: digiwinds
+# X-Env-Layer-Category: app
+# X-Env-Layer-Desc: DigiWinds and the few parts of Debian it needs
+# X-Env-Layer-Version: 1.0.0
+# X-Env-Layer-Requires: debian-trixie-arm64-multi,rpi-debian-trixie,rpi-misc-skel,systemd-net-min,wireless-regulatory,bluez
+#
+# X-Env-VarPrefix: digiwinds
+#
+# X-Env-Var-stage:
+# X-Env-Var-stage-Desc: Directory with the files of the box, made by appliance/build.sh
+# X-Env-Var-stage-Required: y
+# X-Env-Var-stage-Valid: dir
+# X-Env-Var-stage-Set: n
+#
+# X-Env-Var-settings:
+# X-Env-Var-settings-Desc: The box's digiwinds.txt
+# X-Env-Var-settings-Required: y
+# X-Env-Var-settings-Valid: file
+# X-Env-Var-settings-Set: n
+#
+# X-Env-Var-debug: n
+# X-Env-Var-debug-Desc: A root shell on Alt+F9, without a password
+# X-Env-Var-debug-Required: n
+# X-Env-Var-debug-Valid: bool
+# X-Env-Var-debug-Set: y
+# METAEND
+---
+mmdebstrap:
+  packages:
+    - alsa-utils
+    - console-setup
+    - dbus-broker
+    - e2fsprogs
+    - hostapd
+    - iw
+    - kbd
+    - libpipewire-0.3-0t64
+    - procps
+    - rfkill
+    - util-linux
+  customize-hooks:
+    - cp -r --no-preserve=ownership "$IGconf_digiwinds_stage/." "$1/"
+    - cat "$1/usr/share/digiwinds/bluetooth.conf" >>"$1/etc/bluetooth/main.conf"
+    - install -Dm600 "$IGconf_digiwinds_settings" "$1/bootfs/digiwinds.txt"
+    # Those of the Pi would go before ours: in them the wireless device is a guest in another network.
+    - rm -f "$1/etc/systemd/network/01-eth0.network" "$1/etc/systemd/network/02-wlan0.network"
+    - chroot "$1" systemd-sysusers
+    - chroot "$1" install -d -o digiwinds -g digiwinds /var/lib/digiwinds
+    - chroot "$1" systemctl preset digiwinds.service digiwinds-prepare.service digiwinds-network.service digiwinds-codes.service digiwinds-pair.service digiwinds-report.service hostapd.service systemd-networkd-wait-online.service
+    - chroot "$1" systemctl mask getty@tty1.service
+    # Timers that write or look for updates: the system cannot change itself.
+    - chroot "$1" systemctl mask apt-daily.timer apt-daily-upgrade.timer dpkg-db-backup.timer e2scrub_all.timer man-db.timer
+    - if [ "$IGconf_digiwinds_debug" = y ]; then chroot "$1" systemctl enable debug-shell.service; fi

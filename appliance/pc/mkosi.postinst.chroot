@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cat /usr/share/digiwinds/bluetooth.conf >>/etc/bluetooth/main.conf
+ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+# The box starts into its program, not to a login.
+systemctl set-default multi-user.target
+
+# One identity for all starts: the system is read-only and could not keep one it makes up. With a new one each
+# time the log would begin anew, and its old parts would never be removed. (MachineId= of mkosi does not reach
+# an image that is made from the cache.)
+rm -f /etc/machine-id
+systemd-id128 new >/etc/machine-id
+chmod 444 /etc/machine-id

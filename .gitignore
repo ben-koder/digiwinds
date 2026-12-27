@@ -1,0 +1,17 @@
+# Build output
+/target/
+/dist/
+**/*.rs.bk
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+
+# Material of others that must not be committed: recordings, manuals, vendor sound banks
+/Reference/
+/testdata/factory/
+
+# Your own recordings, takes and working files
+/testdata/private/
+/local/

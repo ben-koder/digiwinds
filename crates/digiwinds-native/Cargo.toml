@@ -1,0 +1,68 @@
+[package]
+name = "digiwinds-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Native Linux host for DigiWinds: sound server, console, MIDI and BLE-MIDI"
+# ratatui 0.30 (the console)
+rust-version = "1.88"
+
+[[bin]]
+name = "dw-ble"
+path = "src/bin/dw-ble.rs"
+required-features = ["ble"]
+
+[features]
+# `web` puts the built web app (scripts/build-web.sh) into dw-sound, which then serves it.
+# Direct BLE-MIDI (no OS MIDI routing). Needs BlueZ at runtime on Linux.
+default = ["ble", "pipewire"]
+ble = ["dep:btleplug", "dep:dbus", "dep:tokio", "dep:futures", "dep:uuid"]
+# Native PipeWire graph audio client on Linux (cpal 0.18+).
+pipewire = ["cpal/pipewire"]
+web = []
+# ASIO output on Windows (needs the Steinberg ASIO SDK and clang at build time; see packaging/README.md).
+asio = ["cpal/asio", "dep:asio-sys"]
+
+[dependencies]
+# Pin `btleplug = "=0.13.4"` (`bluez-async 0.8.2`): `0.13.5` bumped `bluez-async` to `0.9.x`,
+# whose `MessageStream::drop` calls `RemoveMatch` with the exact same D-Bus rule string shared by
+# `await_service_discovery` and `device_event_stream`, silently killing GATT notifications right
+# after subscribing!
+btleplug = { version = "=0.13.4", optional = true }
+cpal = "0.18.2"
+crossterm = "0.29"
+digiwinds-app.workspace = true
+digiwinds-console.workspace = true
+digiwinds-core.workspace = true
+futures = { version = "0.3", optional = true }
+midir = "0.11.2"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm_0_29"] }
+rtrb = "0.4.0"
+serde_json = "1.0.151"
+tokio = { version = "1", features = ["rt", "time"], optional = true }
+tungstenite = "0.24"
+getrandom = "0.2"
+if-addrs = "0.13"
+qrcodegen = "1.8"
+uuid = { version = "1", optional = true }
+
+# libdbus is built from source so no dbus-devel package is needed: BlueZ (btleplug) and rtkit
+# (real-time priority) both use it. cpal's own `realtime` feature stays off: it only asks rtkit, for
+# a low priority, and lets the system end the program after a buffer that took too long (see rt.rs).
+[target.'cfg(target_os = "linux")'.dependencies]
+# The version btleplug has: pairing and the reasons for lost links (see bluez.rs).
+dbus = { version = "0.9", optional = true }
+evdev = "0.13.2"
+libc = "0.2"
+libdbus-sys = { version = "0.2", features = ["vendored"] }
+audio_thread_priority = "0.35"
+
+# WASAPI: run the audio thread under MMCSS ("Audio" task) instead of cpal's plain thread priority.
+[target.'cfg(target_os = "windows")'.dependencies]
+cpal = { version = "0.18.2", features = ["realtime"] }
+# The driver itself is loaded by name (see engine.rs); patched in the workspace Cargo.toml.
+asio-sys = { version = "0.4", optional = true }
+
+[lints]
+workspace = true

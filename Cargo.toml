@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/digiwinds-core",
+    "crates/digiwinds-app",
+    "crates/digiwinds-lab",
+    "crates/digiwinds-native",
+    "crates/digiwinds-console",
+    "crates/digiwinds-web",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/ben-koder/digiwinds"
+rust-version = "1.85"
+
+[workspace.dependencies]
+digiwinds-core = { path = "crates/digiwinds-core" }
+digiwinds-app = { path = "crates/digiwinds-app" }
+digiwinds-console = { path = "crates/digiwinds-console" }
+serde = { version = "1", features = ["derive"] }
+
+# asio-sys with bindgen layout assertions off, so ASIO builds for MinGW (third_party/asio-sys/PATCHED.md).
+[patch.crates-io]
+asio-sys = { path = "third_party/asio-sys" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+# The DSP tests are about 13x slower unoptimized.
+[profile.test]
+opt-level = 2
+
+# Style lints the code does not follow; everything else is an error in CI.
+[workspace.lints.clippy]
+field_reassign_with_default = "allow"
+large_enum_variant = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"

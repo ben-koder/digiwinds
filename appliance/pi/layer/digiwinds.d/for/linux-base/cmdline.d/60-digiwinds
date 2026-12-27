@@ -1,0 +1,1 @@
+-console=serial0* quiet loglevel=3 vt.global_cursor_default=0 systemd.show_status=error preempt=full threadirqs

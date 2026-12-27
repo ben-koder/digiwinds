@@ -1,0 +1,81 @@
+{
+  "format": "digiwinds-piece",
+  "version": 1,
+  "id": "saints",
+  "kind": "Jazz",
+  "title": "When the Saints Go Marching In",
+  "composer": "Traditional (African American spiritual)",
+  "about": "The tune, a chorus of solo and a last chorus with everybody. The solo and the band parts were written for DigiWinds.",
+  "rights": "The tune is in the public domain. The arrangement and the solo are part of DigiWinds (GPL-3.0-or-later).",
+  "suggested": ["trumpet", "alto-sax", "tenor-sax", "waveguide:tenor-sax", "clarinet", "dw-muted-trumpet", "waveguide:dw-soprano-sax", "synth:dw-analog-lead", "synth:dw-horn-section", "synth:dw-rotor-organ", "synth:dw-talking-wah"],
+  "beatsPerBar": 4,
+  "tempo": [[0, 186], [212, 186], [216, 170]],
+  "swing": 0.63,
+  "looseness": 1,
+  "phrases": {
+    "walk": [
+      "mf F2-:1 A2 C3 D3 | C3 A2 G2 E2 | F2 G2 A2 C3 | D3 C3 A2 F2 | F2 A2 Bb2 B2 | C3 A2 D3 A2 | G2 Bb2 D3 Db3 | C3 Bb2 G2 E2 |",
+      "F2 C3 A2 F2 | Eb3 D3 C3 A2 | Bb2 C3 D3 F3 | Db3 Bb2 F2 Ab2 | C3 D3 A2 F2 | G2 Bb2 C3 E2 | F2 A2 C3 A2 |"
+    ],
+    "guide": [
+      "mp A3:3 r:1 | r:1 ( C4:.5 D4 C4:2 ) | A3:3 r:1 | r:1 ( C4:.5 D4 Eb4:1 D4 ) | C4/:4 | ( A3:2 D4 ) | Bb3/:4 | ( E4:2 Bb3 ) |",
+      "A3:4 | ( A3:2 Eb4 ) | D4/:4 | Db4:4 | C4:4 | Bb3:4 | A3:2 r:2 |"
+    ],
+    "ride": [
+      "mp C5:1 mf C5>:.5 p C5 mp C5:1 mf C5>:.5 p C5 | mp C5:1 mf C5>:.5 p C5 mp C5:1 mf C5>:.5 p C5 |",
+      "mp C5:1 mf C5>:.5 p C5 mp C5:1 mf C5>:.5 p C5 | mp C5:1 mf C5>:.5 p C5 mp C5:1 mf C5>:.5 C5>:.5 |"
+    ]
+  },
+  "lead": [
+    "r:12 | r:1 mf F4-:1 A4 Bb4 |",
+    "C5/>:3.5 r:.5 | r:1 F4-:1 A4 Bb4 | C5/>:3.5 r:.5 | r:1 F4-:1 A4 Bb4 | f C5>:2 A4:1.5 F4:2.5 A4:2 | mf G4/:3.5 r:.5 | r:1 A4-:1 A4 G4 |",
+    "F4>:2.5 r:.5 F4-:1 | A4:1.5 C5>:1.5 C5:1 | f Bb4/:3.5 r:.5 | r:2 mf A4-:1 Bb4 | C5>:1.5 A4:2.5 | F4:1.5 G4>:2.5 | F4:3 r:1 | r:2 ( C4:.5 D4 F4 G4 |",
+    "A4:.5 C5 D5 C5 A4>:1 ) r:.5 ( F5:.5 | E5 D5 C5 A4 Bb4 B4 C5.:1 ) | r:.5 ( Ab4:.5 A4 C5 F5>:1 D5:.5 C5 | A4 F4 G4 Ab4 A4.:1 ) r:1 |",
+    "< ( C5:.5 D5 F5 A5 G5> F5 D5 F5 | f E5 D5 C#5 E5 D5:1 ) ( A4:.5 Ab4 | G4 Bb4 D5 F5 E5> Db5 Bb4 G4 | Ab4 G4 F#4 G4 Bb4.:1 ) r:1 |",
+    "mf r:.5 ( A4:.5 C5 E5 D5>:1.5 C5:.5 | Eb5 C5 A4 F4 Eb4:1 ) r:.5 < ( A4:.5 | Bb4 D5 F5 A5 G5>:1 F5:.5 D5 | f Db5 F5 Ab5> F5 Db5 Bb4 Ab4 F4 |",
+    "A4 C5 F5>:1 ) r:.5 ( D5:.5 C5 A4 | Bb4 A4 G4 E4 F4 G4 Ab4 B4 | A4:1.5 F4:1 ) r:1.5 | r:1 mf < F4-:1 A4 Bb4 |",
+    "f C5/>:1.5 ( D5:.5 C5:1 A4:.5 C5 ) | r:1 ( F4:.5 G4 ) A4-:1 Bb4 | C5/>:1 C5:.5 F5>:1.5 ( D5:.5 C5 ) | r:1 F4-:1 A4 Bb4 | C5/>:1.5 ( D5:.5 C5 A4 F4:1 ) | ( F4:.5 G4 A4:1 C5:.5 A4 F4:1 ) | G4/>:1.5 ( A4:.5 Bb4:1 G4 ) | r:1 A4-:1 A4 G4 |",
+    "( F4>:1.5 G4:.5 A4 C5 F4:1 ) | A4:1 ( C5:.5 Eb5 C5:1 ) C5-:1 | D5/>:2 ( Bb4:1 D5 ) | ( Db5>:1.5 Bb4:.5 ) A4-:1 Bb4 | C5>:2 A4 | F4 G4> | F4:1 r:1 < A4-:1 Bb4 |",
+    "ff C5/>:2 A4 | ( F4:1 A4:.5 C5 D5:1 E5 ) | F5>\\:2 r:2 |"
+  ],
+  "band": [
+    {
+      "name": "Baritone sax", "sound": "hybrid:dw-bari-growl", "gain": 0.62, "pan": 0.1,
+      "notes": [
+        "mf F2:1 r C3 r | F2 r C3 r | Bb2 r B2 r | C3 r C2 r |",
+        "F2 r C3 r | F2 r C3 r | F2 r C3 r | F2 r A2 C3 | F2 r C3 r | D3 r A2 r | G2 r C3 r | C3 r E2 r |",
+        "F2 r C3 r | F2 r Eb3 r | Bb2 r D3 r | Db3 r Bb2 r | C3 r A2 r | G2 r C2 r | F2 r C3 r | C3-:1 Bb2 G2 E2 |",
+        "@walk", "C3 Bb2 G2 E2 |", "@walk", "C3 D3 A2 F2 | G2 G2 C3 C2 | f F2>:2 r:2 |"
+      ]
+    },
+    {
+      "name": "Slide flugelhorn", "sound": "waveguide:dw-slide-flugel", "gain": 0.5, "pan": 0.4,
+      "notes": [
+        "mf C4>.:1 r:.5 C4-:1 r:1.5 | C4>.:1 r:.5 C4-:1 r:1.5 | D4>.:1 r:.5 D4-:1 r:1.5 | E4.:1 r:3 |",
+        "@guide", "Bb3:1 r:3 |",
+        "mp A3>.:1 r:.5 A3-:1 r:1.5 | r:4 | A3>.:1 r:.5 A3-:1 r:1.5 | r:4 | A3>.:1 r:.5 A3-:1 r:1.5 | r:2 A3.:1 r:1 | Bb3>.:1 r:.5 Bb3-:1 r:1.5 | r:2 Bb3.:1 r:1 |",
+        "A3>.:1 r:.5 A3-:1 r:1.5 | r:2 Eb4.:1 r:1 | D4>.:1 r:.5 D4-:1 r:1.5 | Db4:4 | C4:4 | Bb3:4 | A3:1 r:3 | r:4 |",
+        "@guide", "mf C4/:4 | Bb3 | f A3>:2 r:2 |"
+      ]
+    },
+    {
+      "name": "Clarinet", "sound": "clarinet", "gain": 0.6, "pan": -0.4,
+      "notes": [
+        "mp F4>.:1 r:.5 F4-:1 r:1.5 | F4>.:1 r:.5 F4-:1 r:1.5 | F4>.:1 r:.5 Ab4-:1 r:1.5 | G4.:1 r:3 |",
+        "r:28 | r:4 | r:20 | r:4 | r:2 ( C6:.5 A5 F5 D5 ) | r:4 |",
+        "D4>.:1 r:.5 D4-:1 r:1.5 | r:4 | D4>.:1 r:.5 D4-:1 r:1.5 | r:4 | D4>.:1 r:.5 D4-:1 r:1.5 | r:2 F4.:1 r:1 | E4>.:1 r:.5 E4-:1 r:1.5 | r:2 E4.:1 r:1 |",
+        "D4>.:1 r:.5 D4-:1 r:1.5 | r:2 A4.:1 r:1 | F4>.:1 r:.5 F4-:1 r:1.5 | F4:4 | F4:4 | E4:4 | F4:1 r:3 | r:4 |",
+        "mf r:1 ( F5:.5 A5 C6:1 A5:.5 F5 | G5 A5 C6 A5 F5:1 ) r:1 | r:1 ( C6:.5 D6 C6 A5 F5:1 | A5:2 ) r:2 | ( F5:.5 A5 C6 A5 D6 C6 A5 F5 | D6:2 ) r:1 ( A5:.5 Ab5 | G5 Bb5 D6 Bb5 G5:1 E5 | C6:3 ) r:1 |",
+        "( A5:.5 C6 A5 F5 C6:1 ) r:1 | ( Eb6:2 C6:1 A5 | D6:.5 Bb5 F5 D5 F5:1 Bb5 | Db6:2 Bb5:1 F5 ) | ( A5:2 C6 | Bb5 G5 | A5:1 ) r:3 |",
+        "( A5:.5 C6 A5 F5 C6:1 A5 | G5:.5 Bb5 D6 Bb5 E6:1 C6 | f A5>:2 ) r:2 |"
+      ]
+    },
+    {
+      "name": "Brush", "sound": "ewi:dw-brush", "gain": 0.55, "pan": -0.1, "strike": 0.05,
+      "notes": [
+        "@ride", "@ride", "@ride", "@ride", "@ride", "@ride", "@ride", "@ride", "@ride", "@ride", "@ride", "@ride", "@ride",
+        "mp C5:1 mf C5>:.5 p C5 mp C5:1 mf C5>:.5 C5>:.5 | f C5>:1 r:3 |"
+      ]
+    }
+  ]
+}

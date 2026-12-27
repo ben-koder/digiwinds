@@ -1,0 +1,15 @@
+# The image for a Raspberry Pi 5 or 500, made by appliance/build.sh pi. See appliance/README.md.
+device:
+  layer: rpi5
+  hostname: digiwinds
+
+image:
+  # Two copies of the system, neither ever written to while it runs, and a partition for what is kept.
+  layer: image-rota
+  boot_part_size: 128M
+  system_part_size: 768M
+  data_part_size: 1G
+  name: digiwinds-pi
+
+layer:
+  base: digiwinds

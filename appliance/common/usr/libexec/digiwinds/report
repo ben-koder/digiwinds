@@ -1,0 +1,20 @@
+#!/bin/sh
+# Writes into the log what the box found: read it on another computer when something does not work.
+part() {
+    echo "== $1"
+    shift
+    timeout 10 "$@" 2>&1
+}
+part "the machine" cat /sys/class/dmi/id/product_name /proc/device-tree/model
+part "sound cards" cat /proc/asound/cards
+for card in /proc/asound/card[0-9]*; do
+    n=${card##*card}
+    part "outputs of card $n" sh -c "cat $card/pcm*p/info | grep -E '^(device|id|name):'"
+    part "codec of card $n" sh -c "head -n 4 $card/codec#*"
+    part "mixer of card $n" amixer -c "$n" scontents
+done
+part "USB" sh -c 'for d in /sys/bus/usb/devices/*/product; do d=${d%/product}; echo "$(cat "$d/idVendor"):$(cat "$d/idProduct") $(cat "$d/product")"; done'
+part "Bluetooth" bluetoothctl show
+part "Bluetooth devices" bluetoothctl devices
+part "wireless" iw dev
+exit 0

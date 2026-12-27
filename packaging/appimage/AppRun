@@ -1,0 +1,32 @@
+#!/bin/sh
+# AppImage entry point: run dw-sound from the image.
+case "$0" in */*) HERE="${0%/*}" ;; *) HERE=. ;; esac
+BIN="$HERE/usr/bin/dw-sound"
+
+if [ ! -x "$BIN" ]; then
+  echo "dw-sound: $BIN is missing from the AppImage (a damaged download?)" >&2
+  exit 127
+fi
+
+# A missing library is reported by the loader as "dw-sound: No such file or directory"; say what to install.
+found=
+for f in /usr/lib/*/libasound.so.2 /lib/*/libasound.so.2 /usr/lib64/libasound.so.2 /lib64/libasound.so.2 /usr/lib/libasound.so.2 /lib/libasound.so.2; do
+  if [ -e "$f" ]; then found=1; break; fi
+done
+if [ -z "$found" ]; then
+  echo "dw-sound: the ALSA library (libasound.so.2) was not found. Install it:" >&2
+  echo "  Debian / Raspberry Pi OS: sudo apt install libasound2   (libasound2t64 on newer releases)" >&2
+  echo "  Fedora / Bazzite: sudo dnf install alsa-lib" >&2
+fi
+
+pw_found=
+for f in /usr/lib/*/libpipewire-0.3.so.0 /lib/*/libpipewire-0.3.so.0 /usr/lib64/libpipewire-0.3.so.0 /lib64/libpipewire-0.3.so.0 /usr/lib/libpipewire-0.3.so.0 /lib/libpipewire-0.3.so.0; do
+  if [ -e "$f" ]; then pw_found=1; break; fi
+done
+if [ -z "$pw_found" ]; then
+  echo "dw-sound: the PipeWire library (libpipewire-0.3.so.0) was not found. Install it:" >&2
+  echo "  Debian / Raspberry Pi OS: sudo apt install libpipewire-0.3-0" >&2
+  echo "  Fedora / Bazzite: pipewire-libs is installed by default" >&2
+fi
+
+exec "$BIN" "$@"

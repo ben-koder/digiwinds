@@ -1,0 +1,8 @@
+This build of dw-sound includes ASIO support.
+
+ASIO is a trademark and software of Steinberg Media Technologies GmbH. The code that talks to
+ASIO drivers comes from the Steinberg ASIO SDK, which Steinberg offers under the Steinberg ASIO
+licence or under the GNU General Public License version 3. Anyone who passes this build on has to
+follow one of those two licences. DigiWinds is GPL-3.0-or-later (see LICENSE.txt), so this build is
+passed on under the GPL, together with its source. See https://www.steinberg.net/developers/ and the LICENSE.txt in
+the SDK. Without ASIO (WASAPI only) build with DW_ASIO=0 (Linux script) or -NoAsio (PowerShell).

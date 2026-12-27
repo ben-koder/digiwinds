@@ -1,0 +1,22 @@
+# Settings of the box. A file digiwinds.txt with any of these lines in the boot partition (the one a
+# Windows or Mac computer shows when the card or stick is plugged in) goes before what is here.
+
+# The network the box makes.
+WIFI_NAME=DigiWinds
+# 8 characters or more, no quotes or backslashes. Without one the box makes no network.
+WIFI_PASSWORD=
+# Two letters: where the box is used. Decides which channels may be used.
+WIFI_COUNTRY=
+# 5: leaves the air of 2.4 GHz to Bluetooth. 2.4: reaches further and suits old phones.
+WIFI_BAND=5
+
+# Volume of a sound output when it is plugged in, in percent of its own control.
+VOLUME=75
+# Frames per buffer. auto starts small and takes a larger one if the output needs it, unless one was
+# chosen while playing. A number (such as 48) is used as it is, even if it stutters.
+BUFFER=auto
+
+# A PC or handheld shows the web app, to be used by touch (web), or the text screen (text).
+SCREEN=web
+# How large the web app is drawn there: 1, 1.5, 2 ... or auto, by the size of the screen.
+ZOOM=auto

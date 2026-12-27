@@ -1,0 +1,13 @@
+[Unit]
+Description=The DigiWinds box's own wireless network
+Wants=digiwinds-prepare.service
+# The sound goes first.
+After=digiwinds-prepare.service digiwinds.service systemd-networkd.service
+
+[Service]
+ExecStart=/usr/libexec/digiwinds/network
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

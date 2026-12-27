@@ -1,0 +1,17 @@
+[Unit]
+Description=The codes to scan, on the second screen (Alt+F2)
+After=digiwinds.service
+Conflicts=getty@tty2.service
+
+[Service]
+User=digiwinds
+ExecStart=/usr/libexec/digiwinds/codes
+Restart=on-failure
+StandardInput=tty
+StandardOutput=tty
+StandardError=journal
+TTYPath=/dev/tty2
+TTYReset=yes
+
+[Install]
+WantedBy=multi-user.target

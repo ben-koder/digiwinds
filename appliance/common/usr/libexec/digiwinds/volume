@@ -1,0 +1,31 @@
+#!/bin/sh
+# Sets the volume of sound card $1 when it is found: many start silent, some at full level.
+# A shell ends if it is told to read a file that is not there, and a card may be found that early.
+if [ -r /run/digiwinds/settings ]; then
+    . /run/digiwinds/settings
+else
+    eval "$(/usr/libexec/digiwinds/settings)"
+fi
+controls=$(amixer -c "$1" scontrols | sed -n "s/^Simple mixer control \('.*',[0-9]*\)\$/\1/p")
+# Built-in sound has one control over all and one for each way out. Their levels add up, so only the
+# first is turned down.
+case "$controls" in *"'Master',0"*) master=yes ;; *) master= ;; esac
+printf '%s\n' "$controls" | while IFS= read -r control; do
+    case "$control" in
+        # The way out for headphones on some handhelds; without it they are silent.
+        "'Line Out"*) ;;
+        # A microphone that plays through would whistle.
+        *[Mm]ic* | *[Ss]idetone* | *[Ll]ine* | *[Cc]apture* | *[Ll]oopback* | *[Bb]oost* | *[Bb]eep*) continue ;;
+    esac
+    case "$master$control" in
+        "yes'Master',0") level="${VOLUME:-75}% unmute" curve=-M ;;
+        yes*) level="100% unmute" curve= ;;
+        *) level="${VOLUME:-75}% unmute" curve= ;;
+    esac
+    can=$(amixer -c "$1" sget "$control" | sed -n 's/^ *Capabilities: //p')
+    case " $can " in
+        *" pvolume "*) amixer -q $curve -c "$1" sset "$control" $level || amixer -q $curve -c "$1" sset "$control" "${level%% *}" ;;
+        *" pswitch "*) amixer -q -c "$1" sset "$control" unmute ;;
+    esac
+done
+exit 0

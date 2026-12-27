@@ -1,0 +1,79 @@
+@font-face {
+  font-family: Archivo;
+  src: url('../fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, from the back to the front. */
+  --page: light-dark(#eceeef, #121416);
+  --panel: light-dark(#fbfcfc, #1a1d20);
+  --raised: light-dark(#ffffff, #24282c);
+  --line: light-dark(#d2d6d9, #30353a);
+  --line-strong: light-dark(#a9afb4, #4a5158);
+
+  --ink: light-dark(#191c1f, #eceae5);
+  --quiet: light-dark(#555c63, #a2a8ae);
+
+  /* Brass: what is chosen, and what can be done. */
+  --accent: light-dark(#85560c, #e3ab4f);
+  --accent-fill: light-dark(#d9972f, #e3ab4f);
+  --on-accent: #1b1304;
+  --accent-wash: light-dark(#f7ebd6, #2e2617);
+  /* Teal: what is live. Breath, notes, a signal. */
+  --live: light-dark(#0c736d, #5fc9c2);
+  --alert: light-dark(#b02f1c, #ff8f78);
+  --alert-wash: light-dark(#fbe9e5, #35201c);
+
+  /* Charts: the draft, the original, the recording. */
+  --series-1: light-dark(#257de0, #4a9cf2);
+  --series-2: light-dark(#d95f22, #ef7a3b);
+  --series-3: light-dark(#0a9477, #17b394);
+
+  --radius: 0.5rem;
+  --radius-small: 0.3rem;
+  --control: 2.25rem;
+  --gap: 1rem;
+
+  --small: 0.8125rem;
+  --tiny: 0.75rem;
+
+  /* The console: its sixteen colours carry the same meaning as the ones above. */
+  --screen: #0e1012;
+  --screen-ink: #dcdad5;
+  --ansi-0: #17130a;
+  --ansi-1: #e0705f;
+  --ansi-2: #93bf78;
+  --ansi-3: #e3ab4f;
+  --ansi-4: #74a5e2;
+  --ansi-5: #c290d2;
+  --ansi-6: #5fc9c2;
+  --ansi-7: #a9aeb3;
+  --ansi-8: #596067;
+  --ansi-9: #ff8f78;
+  --ansi-10: #b1da98;
+  --ansi-11: #f3c677;
+  --ansi-12: #98c0f4;
+  --ansi-13: #dbb0e8;
+  --ansi-14: #88e2dc;
+  --ansi-15: #ffffff;
+}
+
+/* A finger needs more room than a pointer. */
+@media (pointer: coarse) {
+  :root {
+    --control: 2.75rem;
+  }
+}
+
+:root[data-look='light'] {
+  color-scheme: light;
+}
+
+:root[data-look='system'] {
+  color-scheme: light dark;
+}

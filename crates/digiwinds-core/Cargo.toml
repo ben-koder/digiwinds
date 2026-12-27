@@ -1,0 +1,15 @@
+[package]
+name = "digiwinds-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Sound engines, performance and analysis for DigiWinds"
+rust-version.workspace = true
+
+[[bin]]
+name = "dw-analyze"
+path = "src/bin/dw-analyze.rs"
+
+[lints]
+workspace = true

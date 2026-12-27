@@ -1,0 +1,6 @@
+# A new sound card gets a volume, after ALSA's own rule (90) has set up the rest of it.
+ACTION=="add", SUBSYSTEM=="sound", KERNEL=="controlC[0-9]*", RUN+="/usr/libexec/digiwinds/volume %n"
+# The program may keep the processor from sleeping deeply.
+KERNEL=="cpu_dma_latency", GROUP="audio", MODE="0660"
+# USB devices for sound and MIDI stay awake.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", ATTR{bInterfaceClass}=="01", ATTR{../power/control}="on"

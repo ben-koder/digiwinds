@@ -1,0 +1,11 @@
+# A cable is a guest in the network it leads to. The wireless guests do not get there through the box.
+[Match]
+Type=ether
+Kind=!*
+
+[Network]
+DHCP=yes
+MulticastDNS=yes
+
+[Link]
+RequiredForOnline=no

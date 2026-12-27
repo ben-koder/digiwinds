@@ -1,0 +1,5 @@
+# What rpi-image-gen needs to make an image, on a computer of any make.
+FROM docker.io/library/debian:trixie
+RUN apt-get update && apt-get install -y --no-install-recommends git sudo qemu-user-static qemu-user-binfmt ca-certificates uidmap
+COPY rpi-image-gen/ /opt/rpi-image-gen/
+RUN apt-get update && cd /opt/rpi-image-gen && yes | ./install_deps.sh && rm -rf /var/lib/apt/lists/*
